@@ -6,6 +6,10 @@ function do_redirect($url) {
     exit;
 }
 
+function get_env($key) {
+    return getenv($key) ?: ($_SERVER[$key] ?? ($_ENV[$key] ?? ''));
+}
+
 $code        = isset($_GET['code'])  ? $_GET['code']  : null;
 $error       = isset($_GET['error']) ? $_GET['error'] : null;
 $state_param = isset($_GET['state']) ? $_GET['state'] : '';
@@ -14,11 +18,11 @@ if ($error || !$code) {
     do_redirect('/?auth=error');
 }
 
-$client_id     = getenv('DISCORD_CLIENT_ID')     ?: '';
-$client_secret = getenv('DISCORD_CLIENT_SECRET') ?: '';
-$redirect_uri  = getenv('DISCORD_REDIRECT_URI')  ?: 'https://xn--80ac4aie0d0a.com/discord-callback.php';
-$supabase_url  = getenv('SUPABASE_URL')          ?: '';
-$supabase_key  = getenv('SUPABASE_SERVICE_KEY')  ?: '';
+$client_id     = get_env('DISCORD_CLIENT_ID');
+$client_secret = get_env('DISCORD_CLIENT_SECRET');
+$redirect_uri  = get_env('DISCORD_REDIRECT_URI')  ?: 'https://xn--80ac4aie0d0a.com/discord-callback.php';
+$supabase_url  = get_env('SUPABASE_URL');
+$supabase_key  = get_env('SUPABASE_SERVICE_KEY');
 
 // --- Helper: HTTP request ---
 function http_post($url, $body, $headers = []) {
