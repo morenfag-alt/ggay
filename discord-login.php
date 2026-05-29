@@ -1,8 +1,12 @@
 <?php
 // discord-login.php — замена netlify/functions/discord-login.js
 
-$client_id = getenv('DISCORD_CLIENT_ID') ?: '';
-$redirect_uri = getenv('DISCORD_REDIRECT_URI') ?: 'https://xn--80ac4aie0d0a.com/discord-callback.php';
+function get_env($key) {
+    return getenv($key) ?: ($_SERVER[$key] ?? ($_ENV[$key] ?? ''));
+}
+
+$client_id = get_env('DISCORD_CLIENT_ID');
+$redirect_uri = get_env('DISCORD_REDIRECT_URI') ?: 'https://xn--80ac4aie0d0a.com/discord-callback.php';
 
 $redirect_param = isset($_GET['redirect']) ? $_GET['redirect'] : '';
 
